@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>Team – Kart &amp; Fun Heuchelheim</title>
+<meta name="description" content="Die Menschen hinter Kart &amp; Fun Heuchelheim: deine Ansprechpartner an der Strecke.">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="preload" href="assets/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Anton;src:url(assets/Anton-Regular.ttf) format("truetype");font-display:swap}
+:root{--black:#0b0b0d;--ink:#141417;--red:#e10600;--paper:#f3efe8;--muted:#a3a3ad;--r:28px;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--black);color:#fff;font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+em{font-style:normal;color:var(--red)}
+.head{position:fixed;inset:12px 12px auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px 18px;border-radius:999px;background:rgba(11,11,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
+.mark{display:flex;flex-direction:column;text-decoration:none;transform:skewX(-10deg);line-height:1}
+.mark b{font:400 24px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.mark b i{font-style:normal;color:var(--red)}
+.mark small{font:400 9.5px/1 Anton,Impact,sans-serif;letter-spacing:.42em;margin-top:3px;opacity:.85}
+.head nav{display:flex;gap:6px;align-items:center}
+.head nav a{text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px}
+.head nav a:hover{background:rgba(255,255,255,.1)}
+.head nav a.cta{background:var(--red)}
+@media(max-width:760px){.head nav a:not(.cta){display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red)}.btn-line{border-color:currentColor}.btn-black{background:var(--black);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.wrap{padding:0 var(--pad);max-width:1500px;margin:0 auto}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:10px;background:conic-gradient(currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0) 0 0/10px 10px}
+.lead{font-size:clamp(17px,1.5vw,21px);max-width:52ch;opacity:.86}
+
+.top{padding-top:clamp(120px,20vh,200px);padding-bottom:clamp(40px,7vh,80px)}
+h1{font-size:clamp(56px,10vw,170px);transform:skewX(-8deg);transform-origin:0 100%;margin-bottom:26px}
+
+/* Leon */
+.face{background:var(--red);border-radius:var(--r);margin:0 12px;overflow:hidden}
+.face-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:stretch}
+.face img{width:100%;height:100%;object-fit:cover;object-position:42% 30%;min-height:420px}
+.face-txt{padding:clamp(28px,5vw,72px);align-self:center}
+.face h2{font-size:clamp(84px,13vw,220px);margin-bottom:8px}
+.role{font:400 clamp(20px,2vw,30px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:22px}
+.face .lead{margin-bottom:26px}
+blockquote{font:400 clamp(26px,3vw,44px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;border-left:6px solid var(--black);padding-left:18px;margin:0 0 28px}
+@media(max-width:900px){.face-in{grid-template-columns:1fr}.face img{min-height:0;height:108vw;object-position:42% 30%}}
+
+/* Team */
+.crew{background:var(--paper);color:var(--black);border-radius:var(--r);margin:12px;padding:clamp(48px,8vh,96px) 0}
+.crew h2{font-size:clamp(48px,8vw,128px);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(30px,5vh,56px)}
+.person{background:#fff;border-radius:24px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+.ph{aspect-ratio:4/3;background:repeating-linear-gradient(-45deg,#e9e4db 0 14px,#f3efe8 14px 28px);display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8b867c}
+.person div:last-child{padding:22px}
+.person h3{font-size:clamp(34px,3.4vw,52px)}
+.person small{display:block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--red);margin:6px 0 10px}
+.person p{font-size:15.5px;opacity:.8}
+.draft{display:inline-block;background:#ffb400;color:#000;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+.end{padding-top:clamp(56px,10vh,120px);padding-bottom:30px}
+.end h2{font-size:clamp(52px,9vw,150px);margin-bottom:22px}
+.end .lead{margin-bottom:28px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;margin-top:clamp(40px,7vh,80px);padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:var(--muted)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{text-decoration:none}.foot a:hover{color:#fff}
+
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <a class="mark" href="index.html" aria-label="Kart &amp; Fun Heuchelheim – zur Startseite">
+    <b>KART<i>&amp;</i>FUN</b><small>HEUCHELHEIM</small>
+  </a>
+  <nav aria-label="Hauptnavigation">
+    <a href="index.html">Start</a>
+    <a href="index.html#strecke">Die Strecke</a>
+    <a href="index.html#app">App</a>
+    <a href="team.html" aria-current="page">Team</a>
+    <a class="cta" href="index.html#kontakt">Zur Eröffnung vormerken</a>
+  </nav>
+</header>
+
+<main>
+  <section class="top wrap">
+    <p class="eyebrow rv">Das Team</p>
+    <h1 class="rv">Die Menschen<br>hinter der <em>Bahn.</em></h1>
+    <p class="lead rv">Eine Kartbahn ist nur so gut wie die Leute, die an der Strecke stehen. Hier lernst du uns kennen, bevor du das erste Mal einsteigst.</p>
+  </section>
+
+  <section class="face" id="leon">
+    <div class="face-in">
+      <img src="assets/leon.webp" width="1020" height="1380" alt="Porträt von Leon in der neuen Halle von Kart &amp; Fun Heuchelheim, hinter ihm das Kart-Graffiti an der Wand">
+      <div class="face-txt">
+        <p class="eyebrow rv">Dein Gesicht zur Bahn</p>
+        <h2 class="rv">Leon</h2>
+        <p class="role rv">Betreiber &amp; Co-Founder</p>
+        <blockquote class="rv">„Ich zeig dir alles. Vom leeren Boden bis zur ersten Runde.“</blockquote>
+        <p class="lead rv">Leon nimmt dich mit durch den Bau: auf Instagram, TikTok und YouTube siehst du, wie aus einer leeren Halle eine Rennstrecke wird. Hast du eine Frage zur Bahn? Schreib ihm einfach.</p>
+        <div class="btns rv">
+          <a class="btn btn-black" href="https://www.instagram.com/kartbahnheuchelheim/" target="_blank" rel="noopener">Leon auf Instagram folgen →</a>
+          <a class="btn btn-line" href="https://www.youtube.com/@Kartbahnheuchelheim" target="_blank" rel="noopener">YouTube abonnieren</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="crew">
+    <div class="wrap">
+      <span class="draft">Entwurf · Namen und Fotos folgen</span>
+      <p class="eyebrow rv">Vor Ort für dich da</p>
+      <h2 class="rv">Deine <em>Boxencrew.</em></h2>
+      <p class="lead rv">Von der Einweisung bis zur Siegerehrung: Diese Leute triffst du an der Strecke.</p>
+      <div class="grid">
+        <article class="person rv"><div class="ph">Foto folgt</div><div><h3>Name</h3><small>Rennleitung</small><p>Zwei Sätze: Wofür bist du da und was sollte jeder Gast von dir wissen?</p></div></article>
+        <article class="person rv"><div class="ph">Foto folgt</div><div><h3>Name</h3><small>Events &amp; Gruppen</small><p>Zwei Sätze: Wofür bist du da und was sollte jeder Gast von dir wissen?</p></div></article>
+        <article class="person rv"><div class="ph">Foto folgt</div><div><h3>Name</h3><small>Technik &amp; Karts</small><p>Zwei Sätze: Wofür bist du da und was sollte jeder Gast von dir wissen?</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="end wrap">
+    <p class="eyebrow rv">Lern uns live kennen</p>
+    <h2 class="rv">Komm zur<br><em>Eröffnung.</em></h2>
+    <p class="lead rv">Trag dich ein, dann sagen wir dir Bescheid, sobald es losgeht. Und bis dahin: folg uns und schau beim Bauen zu.</p>
+    <div class="btns rv">
+      <a class="btn btn-red" href="mailto:info@kartbahn-heuchelheim.de?subject=Er%C3%B6ffnung%20Kart%20%26%20Fun%20Heuchelheim&body=Hallo%2C%20bitte%20sagt%20mir%20Bescheid%2C%20sobald%20ihr%20er%C3%B6ffnet!">Zur Eröffnung vormerken →</a>
+      <a class="btn btn-line" href="tel:+496402512255">06402 512255</a>
+    </div>
+    <footer class="foot">
+      <span>© 2026 Kart &amp; Fun Heuchelheim GmbH · Heuchelheim bei Gießen</span>
+      <nav aria-label="Rechtliches">
+        <a href="index.html">Startseite</a>
+        <a href="https://www.kartbahn-heuchelheim.de/impressum.html">Impressum</a>
+        <a href="https://www.kartbahn-heuchelheim.de/datenschutz.html">Datenschutz</a>
+      </nav>
+    </footer>
+  </section>
+</main>
+
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+  }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
